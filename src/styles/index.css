@@ -1,0 +1,14 @@
+/* The package's stylesheet: only the utilities the editor's own source uses. Tokens, keyframes and focus rules come from the
+   essentials' styles.css, which the app loads first; they are read here for their names and not written out again. */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme) theme(reference);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@import './theme.css';
+@reference 'procurement-frontend-essentials/tailwind.css';
+/* The essentials' file names its own scripts to scan, but their classes are in their styles.css already. pnpm keeps the real
+   files in .pnpm, and only the real path is matched. */
+@source not '../../node_modules/procurement-frontend-essentials/**/*.js';
+@source not '../../node_modules/.pnpm/**/*.js';
+@source '..';
+@source not '../**/*.test.tsx';
+@source not '../test';

@@ -1,0 +1,55 @@
+/* The playground takes the libraries the way an app with its own Tailwind build does, from their sources. No preflight. */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@import 'procurement-frontend-essentials/tailwind.css';
+@import '../../src/styles/theme.css';
+@source '../../src';
+@source '.';
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+html {
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background: var(--pfe-bg-page);
+  color: var(--pfe-fg-primary);
+  font-family: var(--pfe-font-body);
+  font-size: var(--pfe-font-size-sm);
+  font-weight: var(--pfe-font-weight-regular);
+  line-height: var(--pfe-line-height-normal);
+  letter-spacing: var(--pfe-letter-spacing-body);
+}
+
+::selection {
+  background: color-mix(in oklab, var(--pfe-bg-accent) 20%, transparent);
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-weight: var(--pfe-font-weight-semibold);
+    letter-spacing: var(--pfe-letter-spacing-heading);
+  }
+
+  /* Prose links only: the sidebar and buttons draw their own. */
+  .docs a:not([class]) {
+    color: var(--pfe-fg-accent);
+  }
+
+  code,
+  pre {
+    font-family: var(--pfe-font-mono);
+  }
+}

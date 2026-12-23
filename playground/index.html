@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" data-pfe-scale="fluid">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <!-- The essentials' tokens name Inter and Geist Mono but ship no font files, so the playground loads them. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap"
+    />
+    <title>Procurement Email Editor</title>
+    <!-- Set before the first paint, so a dark visitor never sees a flash of the light page. useTheme keeps it in step. -->
+    <script>
+      try {
+        var stored = localStorage.getItem('email-editor-playground-theme');
+        var dark = stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', dark);
+      } catch (_) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./src/main.tsx"></script>
+  </body>
+</html>

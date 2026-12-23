@@ -1,0 +1,16 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    // The build adds it to the entry by itself.
+    "src/styles/index.css",
+    "playground/src/main.tsx",
+    "playground/src/demos/*",
+    "playground/*.config.ts",
+  ],
+  "project": ["src/**/*.{ts,tsx,css}", "playground/**/*.{ts,tsx,css}"],
+  "ignoreExportsUsedInFile": { "interface": true, "type": true },
+  "ignoreDependencies": [
+    // vite-plugin-dts loads it to roll up the declaration files.
+    "@microsoft/api-extractor",
+  ],
+}

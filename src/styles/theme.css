@@ -1,0 +1,181 @@
+/* The editor's design tokens (the list is in src/ui/theme.ts).
+
+   At the root each token takes its default from the essentials, so the editor follows them when nothing is set. Inside an
+   editor, and in its menus, dialogs, lists and tooltips (all `.ee-theme`), the essentials' tokens are read back from ours, so
+   one name restyles every control. The two sit on different elements, which is why they do not refer to each other in a
+   circle. A token never refers to itself.
+
+   An app sets `--ee-*` on :root or .ee-theme, outside any layer, or passes the `theme` prop.
+
+   `font` and the companions of `accent` (hover, pressed, text, subtle, ink) have no default at the root: unset, they are
+   worked out inside `.ee-theme`, so one accent colour is enough. The essentials' rules for them are repeated there.
+
+   The essentials work many of their tokens out at the root (hover steps, washes, neighbouring borders and layers, tints, the
+   sizes above and below a control). Those would keep the root's colours, so they are worked out again here from ours, in the
+   same way, and give the same result when nothing is set. The focus outline needs no line: it falls back to --pfe-fg-accent
+   where it is drawn, and an app's own --pfe-focus-outline still wins.
+
+   Heights: control-height is the 32px of the dense panels (--pfe-size-control-sm); md and lg are 4px and 8px above it.
+   control-height-small is the 28px of the smallest buttons (--pfe-size-control-xs). */
+@layer base {
+  :root {
+    --ee-surface: var(--pfe-bg-surface);
+    --ee-surface-raised: var(--pfe-bg-raised);
+    --ee-surface-sunken: var(--pfe-bg-sunken);
+    --ee-surface-muted: var(--pfe-bg-muted);
+    --ee-field: var(--pfe-bg-field);
+    --ee-hover: var(--pfe-bg-hover);
+    --ee-text: var(--pfe-fg-primary);
+    --ee-text-secondary: var(--pfe-fg-secondary);
+    --ee-text-muted: var(--pfe-fg-muted);
+    --ee-border: var(--pfe-border-default);
+    --ee-border-strong: var(--pfe-border-strong);
+    --ee-accent: var(--pfe-accent);
+    --ee-danger: var(--pfe-bg-danger);
+    --ee-danger-ink: var(--pfe-fg-danger);
+    --ee-font-mono: var(--pfe-font-mono);
+    --ee-font-size: var(--pfe-font-size-sm);
+    --ee-font-size-small: var(--pfe-font-size-xs);
+    --ee-radius: var(--pfe-radius-control);
+    --ee-radius-panel: var(--pfe-radius-panel);
+    --ee-control-height: var(--pfe-size-control-sm);
+    --ee-control-height-small: var(--pfe-size-control-xs);
+    --ee-shadow: var(--pfe-shadow-floating);
+    /* Not a token: the essentials' own font, kept for when `font` is not set. */
+    --ee-base-font: var(--pfe-font-body);
+  }
+
+  .ee-theme {
+    /* Layers */
+    --pfe-bg-surface: var(--ee-surface);
+    --pfe-bg-page: oklch(from var(--ee-surface) calc(l - 0.007) c h);
+    --pfe-bg-chrome: oklch(from var(--ee-surface) calc(l - 0.007) c h);
+    --pfe-bg-raised: var(--ee-surface-raised);
+    --pfe-bg-lifted: color-mix(in oklab, var(--ee-surface-raised) 55%, var(--pfe-bg-chrome));
+    --pfe-bg-sunken: var(--ee-surface-sunken);
+    --pfe-bg-muted: var(--ee-surface-muted);
+    --pfe-bg-field: var(--ee-field);
+
+    /* Washes and the inverse fill */
+    --pfe-bg-hover: var(--ee-hover);
+    --pfe-bg-pressed: color-mix(in oklab, var(--ee-text) 6.5%, transparent);
+    --pfe-bg-wash-strong: color-mix(in oklab, var(--ee-text) 12%, transparent);
+    --pfe-bg-inverse: var(--ee-text);
+    --pfe-fg-inverse: var(--pfe-bg-page);
+
+    /* Text */
+    --pfe-fg-primary: var(--ee-text);
+    --pfe-fg-secondary: var(--ee-text-secondary);
+    --pfe-fg-muted: var(--ee-text-muted);
+
+    /* Borders */
+    --pfe-border-default: var(--ee-border);
+    --pfe-border-subtle: oklch(from var(--ee-border) calc(l + 0.025) c h);
+    --pfe-border-hover: oklch(from var(--ee-border) calc(l - 0.075) c h);
+    --pfe-border-wash: color-mix(in oklab, var(--ee-text) 16%, transparent);
+    --pfe-border-strong: var(--ee-border-strong);
+    --pfe-border-control: var(--ee-border-strong);
+    --pfe-border-focus: var(--pfe-fg-accent);
+
+    /* Accent */
+    --pfe-accent: var(--ee-accent);
+    --pfe-accent-strong: var(--pfe-fg-accent);
+    --pfe-accent-ink: var(--pfe-fg-on-accent);
+    --pfe-bg-accent: var(--ee-accent);
+    --pfe-bg-accent-hover: var(
+      --ee-accent-hover,
+      oklch(from var(--ee-accent) calc(l + 0.035 * var(--pfe-accent-step)) c h)
+    );
+    --pfe-bg-accent-pressed: var(
+      --ee-accent-pressed,
+      oklch(from var(--ee-accent) calc(l + 0.065 * var(--pfe-accent-step)) c h)
+    );
+    --pfe-bg-accent-subtle: var(
+      --ee-accent-subtle,
+      oklch(from var(--ee-accent) 0.96 min(c, 0.03) h)
+    );
+    --pfe-fg-accent: var(--ee-accent-ink, var(--ee-accent));
+    /* Near-white on a deep accent, near-black on a pale one. */
+    --pfe-fg-on-accent: var(
+      --ee-accent-text,
+      color(
+        from var(--ee-accent) srgb-linear var(--pfe-accent-ink-channel)
+          var(--pfe-accent-ink-channel) var(--pfe-accent-ink-channel)
+      )
+    );
+    --pfe-control-bg-selected: var(--ee-accent);
+    --pfe-control-slider-fill: var(--ee-accent);
+    --pfe-control-fg-selected: var(--pfe-fg-on-accent);
+
+    /* Danger */
+    --pfe-bg-danger: var(--ee-danger);
+    --pfe-bg-danger-hover: color-mix(in oklab, var(--ee-danger) 94%, var(--pfe-bg-page));
+    --pfe-bg-danger-pressed: color-mix(in oklab, var(--ee-danger) 88%, var(--ee-text));
+    --pfe-bg-danger-subtle: color-mix(in oklab, var(--ee-danger) 10%, var(--ee-surface));
+    --pfe-bg-danger-subtle-hover: color-mix(in oklab, var(--ee-danger) 16%, var(--ee-surface));
+    --pfe-border-danger: color-mix(in oklab, var(--ee-danger) 42%, var(--ee-surface));
+    --pfe-fg-danger: var(--ee-danger-ink);
+
+    /* The other status tints sit on the surface too. */
+    --pfe-bg-info-subtle: color-mix(in oklab, var(--pfe-bg-info) 12%, var(--ee-surface));
+    --pfe-border-info: color-mix(in oklab, var(--pfe-bg-info) 45%, var(--ee-surface));
+    --pfe-bg-warning-subtle: color-mix(in oklab, var(--pfe-bg-warning) 12%, var(--ee-surface));
+    --pfe-border-warning: color-mix(in oklab, var(--pfe-bg-warning) 45%, var(--ee-surface));
+    --pfe-bg-success-subtle: color-mix(in oklab, var(--pfe-bg-success) 12%, var(--ee-surface));
+    --pfe-border-success: color-mix(in oklab, var(--pfe-bg-success) 45%, var(--ee-surface));
+
+    /* Type */
+    --pfe-font-body: var(--ee-font, var(--ee-base-font));
+    --pfe-font-display: var(--ee-font, var(--ee-base-font));
+    --pfe-font-mono: var(--ee-font-mono);
+    --pfe-font-size-xs: var(--ee-font-size-small);
+    --pfe-font-size-sm: var(--ee-font-size);
+    --pfe-font-size-md: calc(var(--ee-font-size) * 8 / 7);
+    --pfe-font-size-lg: calc(var(--ee-font-size) * 9 / 7);
+
+    /* Corners: xs is half of a control's, a dialog's is a third more than a panel's. */
+    --pfe-radius-xs: calc(var(--ee-radius) / 2);
+    --pfe-radius-md: var(--ee-radius);
+    --pfe-radius-control: var(--ee-radius);
+    --pfe-radius-panel: var(--ee-radius-panel);
+    --pfe-radius-panel-inner: max(
+      var(--pfe-radius-xs),
+      calc(var(--ee-radius-panel) - var(--pfe-space-1))
+    );
+    --pfe-radius-surface: calc(var(--ee-radius-panel) * 4 / 3);
+
+    /* Sizes and shadow */
+    --pfe-size-control-xs: var(--ee-control-height-small);
+    --pfe-size-control-sm: var(--ee-control-height);
+    --pfe-size-control-md: calc(var(--ee-control-height) + var(--pfe-space-1));
+    --pfe-size-control-lg: calc(var(--ee-control-height) + var(--pfe-space-2));
+    --pfe-shadow-floating: var(--ee-shadow);
+
+    font-family: var(--ee-font, inherit);
+  }
+
+  /* Dark steps its layers, borders, washes and tints by other amounts. */
+  :root.dark .ee-theme {
+    --pfe-bg-accent-subtle: var(
+      --ee-accent-subtle,
+      oklch(from var(--ee-accent) 0.31 min(c, 0.06) h)
+    );
+    --pfe-bg-page: oklch(from var(--ee-surface) calc(l - 0.0264) c h);
+    --pfe-bg-chrome: var(--ee-surface);
+    --pfe-bg-pressed: color-mix(in oklab, var(--ee-text) 9%, transparent);
+    --pfe-bg-wash-strong: color-mix(in oklab, var(--ee-text) 14%, transparent);
+    --pfe-border-subtle: oklch(from var(--ee-border) calc(l - 0.02) c h);
+    --pfe-border-hover: oklch(from var(--ee-border) calc(l + 0.0529) c h);
+    --pfe-border-wash: color-mix(in oklab, var(--ee-text) 18%, transparent);
+    --pfe-border-control: oklch(from var(--ee-border-strong) calc(l - 0.05) c h);
+    --pfe-bg-danger-subtle: color-mix(in oklab, var(--ee-danger) 18%, var(--ee-surface));
+    --pfe-bg-danger-subtle-hover: color-mix(in oklab, var(--ee-danger) 24%, var(--ee-surface));
+    --pfe-border-danger: color-mix(in oklab, var(--ee-danger) 45%, var(--ee-surface));
+    --pfe-bg-info-subtle: color-mix(in oklab, var(--pfe-bg-info) 16%, var(--ee-surface));
+    --pfe-border-info: color-mix(in oklab, var(--pfe-bg-info) 42%, var(--ee-surface));
+    --pfe-bg-warning-subtle: color-mix(in oklab, var(--pfe-bg-warning) 16%, var(--ee-surface));
+    --pfe-border-warning: color-mix(in oklab, var(--pfe-bg-warning) 42%, var(--ee-surface));
+    --pfe-bg-success-subtle: color-mix(in oklab, var(--pfe-bg-success) 16%, var(--ee-surface));
+    --pfe-border-success: color-mix(in oklab, var(--pfe-bg-success) 42%, var(--ee-surface));
+  }
+}
